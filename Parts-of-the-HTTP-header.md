@@ -6,7 +6,7 @@ X: Y
 
 ```
 
-The first line of HTTP headers is called the "start line" and consist of three values, separated by spaces. The values A B and C consist of the following:
+The first line of HTTP headers is called the "Header Start Line" and consist of three values, separated by spaces. The values A B and C consist of the following:
 
 For a request header:
 
@@ -20,7 +20,7 @@ For a response header:
 + B = Status code - a numeric code relating to the type of response, e.g. `404`
 + C = Status message - a textual representation of the status code, e.g. `NOT FOUND`
 
-After the first line comes an optional area called the "Header Entity", which consists of any number of key-value-pairs.
+After the first line comes an optional area called the "Header Fields" (historically referred to as the "Header Entity") which consists of any number of key-value-pairs.
 
 + X = The key of the entity line, e.g. `Host`
 + Y = The value of the entity line, e.g. `example.com`
