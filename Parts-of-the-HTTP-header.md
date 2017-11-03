@@ -6,7 +6,7 @@ X: Y
 
 ```
 
-The first line of HTTP headers is called the "Header XXXXXXX" and consist of three values, separated by spaces. The values A B and C consist of the following:
+The first line of HTTP headers is called the "start line" and consist of three values, separated by spaces. The values A B and C consist of the following:
 
 For a request header:
 
