@@ -6,7 +6,7 @@ X: Y
 
 ```
 
-The first line of HTTP headers is called the ["start line"][start-line] and consist of three values, separated by spaces. The values A B and C consist of the following:
+The first line of HTTP headers is called the "start line" and consist of three values, separated by spaces. The values A B and C consist of the following:
 
 For a request header:
 
@@ -27,4 +27,4 @@ After the first line comes an optional area called the "Header Entity", which co
 
 Each entity line (Y) is a string and can represent multiple values separated by semicolons, e.g. `text/html, application/xhtml+xml, application/xml;q=0.9, */*;q=0.8`
 
-[start-line]: https://www.w3.org/Protocols/rfc2616/rfc2616-sec4.html#sec4.1
+Please see the HTTP message specification for more information: https://tools.ietf.org/html/rfc7230#section-3
