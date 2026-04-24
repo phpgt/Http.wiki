@@ -26,7 +26,7 @@ echo $uri->getFragment();  // test
 ## Build a URI gradually
 
 ```php
-$uri = (new Uri())
+$uri = new Uri()
 	->withScheme("https")
 	->withHost("example.com")
 	->withPath("/articles")
@@ -102,4 +102,4 @@ That is helpful because URI mistakes are usually easier to fix at construction t
 
 ---
 
-Requests and responses also rely heavily on headers, so the next page covers [[Working with headers]].
+Requests and responses both rely on headers, so head to the next page covering [[Working with headers]].

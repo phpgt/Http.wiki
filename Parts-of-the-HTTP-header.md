@@ -89,4 +89,4 @@ Understanding the shape of an HTTP message makes the rest of the library much ea
 
 ---
 
-To work with body data more comfortably, continue with [[FormData and URLSearchParams]].
+Learn about [[FormData and URLSearchParams]] to work with body data more comfortably.

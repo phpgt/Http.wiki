@@ -5,7 +5,7 @@ This page collects a few small examples that show the shape of the library in pr
 ```php
 use GT\Http\RequestFactory;
 
-$request = (new RequestFactory())
+$request =new RequestFactory()
 	->createServerRequestFromGlobalState(
 		$_SERVER,
 		$_FILES,
@@ -124,5 +124,3 @@ ResponseFactory::registerResponseClass(JsonResponse::class, "application/json");
 
 $response = ResponseFactory::create($request);
 ```
-
-These examples are intentionally small. In a real application, the classes here are most often part of a larger request/response flow rather than used in total isolation.

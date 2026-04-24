@@ -113,4 +113,4 @@ $query = $request->getQueryParams();
 
 ---
 
-Once the incoming request is clear, the next step is the outgoing side: [[Response objects]].
+After the incoming request, the next step is the outgoing [[Response objects]].

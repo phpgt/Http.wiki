@@ -83,6 +83,9 @@ This collection handles that for you. When multiple `Set-Cookie` values are pres
 
 That detail matters because cookies are one of the places where a naive header implementation can lose information.
 
+> [!TIP]
+> In WebEngine applications, the [`GT\Cookie\Cookie`](https://www.php.gt/cookie) object is available to us for working with cookies, so there's no need to keep track of the cookie headers ourselves.
+
 ## Parsing raw headers
 
 If you have one raw header block as a string, `GT\Http\Header\Parser` can extract:
@@ -124,4 +127,4 @@ That means once you understand headers here, the same reading and writing model 
 
 ---
 
-If you want the protocol-level background behind the first line and the header fields, continue with [[Parts of the HTTP header]].
+Learn more about the protocol-level background behind the first line and the header fields in [[Parts of the HTTP header]].

@@ -1,4 +1,4 @@
-This repository includes a large set of exception classes representing HTTP status responses.
+This repository includes a set of exception classes representing HTTP status responses.
 
 They live under the `GT\Http\ResponseStatusException` namespaces and are grouped by response category:
 
@@ -86,8 +86,8 @@ That means higher-level framework code can catch the exception and turn it into 
 
 These classes are best for application flow that really should become a specific HTTP response.
 
-They are not a substitute for every ordinary domain or validation exception in your codebase. If an error is not really "an HTTP 404" or "an HTTP 403", a normal exception class is usually the better fit.
+They are not a substitute for every ordinary domain or validation exception in your codebase. If an error is not really "HTTP 404, Not Found" or "HTTP 403, Forbidden", a normal exception class is usually the better fit.
 
 ---
 
-To see the package in more concrete form, continue with [[Examples]].
+Let's see some [[Examples]] of this library in action.

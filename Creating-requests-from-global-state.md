@@ -19,7 +19,7 @@ That means the rest of the application can receive one `ServerRequest` object in
 ```php
 use GT\Http\RequestFactory;
 
-$request = (new RequestFactory())
+$request = new RequestFactory()
 	->createServerRequestFromGlobalState(
 		$_SERVER,
 		$_FILES,
@@ -101,7 +101,7 @@ If the request method is missing or invalid, the factory throws `InvalidRequestM
 That is a good thing. It means broken request state is rejected early, rather than silently spreading through the application.
 
 > [!NOTE]
-> In WebEngine, this factory is used for you during application start-up. Most applications using WebEngine receive an already-built request object rather than calling `RequestFactory` directly.
+> In WebEngine, this factory is handled automatically during application start-up. Applications using WebEngine receive an already-built request object rather than calling `RequestFactory` directly.
 
 ---
 

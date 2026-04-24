@@ -101,8 +101,8 @@ $text = $response->awaitText();
 These helpers are most natural when `Response` objects come from `phpgt/fetch`, but they also work with already-populated response bodies.
 
 > [!NOTE]
-> In WebEngine, page logic usually edits a `Response` object rather than returning plain strings. The framework then sends the response headers and stream body to the browser at the end of the request lifecycle.
+> In WebEngine, page logic will manipulate a `Response` object rather than returning or echoing plain strings. The framework then sends the response headers and stream body to the browser at the end of the request lifecycle.
 
 ---
 
-Responses frequently need redirect targets, path changes, or query-string work, so the next topic is [[URI objects]].
+[[URI objects]] provide a structured way to work with locations and resource identifiers in HTTP.

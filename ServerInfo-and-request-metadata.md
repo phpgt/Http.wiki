@@ -13,6 +13,9 @@ You can, but the drawbacks add up quickly:
 
 `ServerInfo` gives us one place to read these values through named methods instead.
 
+> [!NOTE]
+> In WebEngine, reading from `$_SERVER` directly is prohibited by [Protected Globals](https://www.php.gt/protectedglobal), but the `ServerInfo` object is constructed automatically, available in the [Service Container](https://www.php.gt/docs/WebEngine/Service-Container).
+
 ## Construct it
 
 ```php
@@ -93,7 +96,7 @@ Some server fields are optional in PHP, so methods such as these may return `nul
 That makes it easier to handle incomplete server environments safely.
 
 > [!NOTE]
-> WebEngine uses HTTP request objects for most day-to-day work, but `ServerInfo` still fits naturally anywhere you need a clear wrapper around raw server metadata, especially in tests or lower-level infrastructure code.
+> WebEngine uses HTTP `Request` objects for most day-to-day work, but `ServerInfo` still fits naturally anywhere you need a clear wrapper around raw server metadata, especially in tests or lower-level infrastructure code.
 
 ---
 

@@ -1,4 +1,4 @@
-HTTP bodies are ultimately bytes. Sometimes we treat them as text, but underneath they still travel as raw data.
+HTTP bodies are ultimately just streams of bytes. Sometimes we treat them as text, but underneath they still travel as raw data.
 
 This package includes a few classes that help at different levels:
 

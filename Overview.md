@@ -1,4 +1,4 @@
-HTTP can feel abstract at first because there are a lot of moving parts: methods, URIs, headers, bodies, status codes, and server metadata. This package does not invent any of those ideas. It simply wraps them in PHP classes so we can work with them directly.
+HTTP can feel abstract at first because there are a lot of moving parts: methods, URIs, headers, bodies, status codes, and server metadata. This package does not invent any of those ideas, it wraps them in PHP classes so we can work with them directly.
 
 ## The main object groups
 
@@ -36,7 +36,7 @@ The `ResponseStatusException` namespaces contain exception classes such as:
 
 These are useful when application flow should stop with a specific HTTP status.
 
-## How the pieces usually fit together
+## Typical usage
 
 In a typical server-side request:
 
@@ -50,7 +50,7 @@ In a typical server-side request:
 use GT\Http\RequestFactory;
 use GT\Http\Response;
 
-$request = (new RequestFactory())
+$request = new RequestFactory()
 	->createServerRequestFromGlobalState(
 		$_SERVER,
 		$_FILES,
@@ -65,7 +65,7 @@ $response->getBody()->write("You requested " . $request->getUri()->getPath());
 
 ## Web-style helper objects
 
-One useful feature of this package is that some of the helper classes deliberately resemble browser APIs.
+The aim of this library is to deliberately resemble browser APIs as closely as possible.
 
 For example:
 
@@ -74,6 +74,9 @@ For example:
 - `Blob` and `ArrayBuffer` mirror common web platform objects.
 
 This makes the package especially comfortable to use alongside other PHP.GT components, because the mental model stays close to the web platform.
+
+> [!TIP]
+> [PHP.GT/Fetch](https://www.php.gt/fetch) uses the classes within this library to implement the Fetch HTTP client in PHP. For example: `$http->fetch("https://example.com", ["body" => new FormData()]);` 
 
 ## What to learn first
 

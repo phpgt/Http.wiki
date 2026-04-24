@@ -1,4 +1,4 @@
-`FormData` and `URLSearchParams` are inspired by the same browser APIs of the same names.
+`FormData` and `URLSearchParams` are based on the browser APIs of the same names.
 
 They are both key/value stores, but they represent different kinds of data:
 
@@ -23,29 +23,31 @@ echo (string)$formData;
 
 ### Construct it from a DOM form
 
-One especially useful feature is that `FormData` can be created from a real DOM `<form>` element.
+`FormData` can be created from a real DOM `<form>` element. When using [PHP.GT/Dom](https://www.php.gt/dom) this gives you a full modern HTMLDocument, just like in the browser:
 
 ```php
-use DOMDocument;
+use GT\Dom\HTMLDocument;
 use GT\Http\FormData;
 
-$document = new DOMDocument("1.0", "utf-8");
-$document->loadHTML('
-	<form>
-		<input name="name" value="Cody" />
-		<textarea name="message">Hello</textarea>
-	</form>
-');
+$html = <<<HTML
+<form class="example-form">
+	<input name="name" value="Cody" />
+	<textarea name="message">Hello</textarea>
+	<button name="do" value="send">Send message</button>
+</form>
+HTML;
 
-$form = $document->getElementsByTagName("form")[0];
+$document = new HTMLDocument($html);
+
+$form = $document->querySelector(".example-form");
 $formData = new FormData($form);
 ```
 
-The constructor reads named `input`, `textarea`, and `select` elements from the form.
+The constructor reads named HTMLInputElements from the form.
 
 ### Submit buttons
 
-Buttons are not included automatically, because only the clicked submitter should contribute its value during a real form submission.
+Just like when using FormData in JavaScript, buttons are not included automatically, because only the clicked submitter should contribute its value during a real form submission.
 
 If you want that behaviour, pass the submitter element as the second argument:
 

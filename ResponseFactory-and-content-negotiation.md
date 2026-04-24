@@ -77,4 +77,4 @@ If your project only ever returns one response type, using `new Response()` dire
 
 ---
 
-The final code-oriented topic is the package's large set of named HTTP error classes, covered in [[HTTP status exceptions]].
+All standard [[HTTP status exceptions]] are covered in this package as helper classes.
