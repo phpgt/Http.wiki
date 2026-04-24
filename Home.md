@@ -25,32 +25,6 @@ If you are working inside WebEngine, this package is already part of the normal 
 > [!NOTE]
 > If you are building with WebEngine, you will not usually construct every object here by hand. WebEngine uses `RequestFactory` to build the incoming request, passes `Request` and `Response` objects through the application lifecycle, exposes `ResponseHeaders` as a service, and relies on the HTTP status exception classes when generating error responses.
 
-## What this library covers
-
-- PSR-7 request, server request, response, stream, and URI objects.
-- Browser-style helpers such as `FormData`, `URLSearchParams`, `Blob`, and `ArrayBuffer`.
-- Header collection and parsing helpers.
-- Request construction from PHP global state.
-- Server metadata access through `ServerInfo`.
-- Response selection through `ResponseFactory`.
-- Named exception classes for many common HTTP status responses.
-
-## Recommended reading order
-
-1. [[Overview]]
-2. [[Creating requests from global state]]
-3. [[Request and ServerRequest objects]]
-4. [[Response objects]]
-5. [[URI objects]]
-6. [[Working with headers]]
-7. [[Parts of the HTTP header]]
-8. [[FormData and URLSearchParams]]
-9. [[Streams, blobs, and binary data]]
-10. [[ServerInfo and request metadata]]
-11. [[ResponseFactory and content negotiation]]
-12. [[HTTP status exceptions]]
-13. [[Examples]]
-
 ## A small example
 
 ```php
@@ -77,4 +51,4 @@ In practice, that means the incoming HTTP request is wrapped in an object you ca
 
 ---
 
-To see how the pieces fit together before diving into the individual classes, continue with [[Overview]].
+To see how the pieces fit together before diving into the individual classes, continue to the [[Overview]].
