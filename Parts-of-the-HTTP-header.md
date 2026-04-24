@@ -1,30 +1,92 @@
-HTTP headers consist of the following shape:
+Every HTTP message starts with a line that tells us the broad meaning of the message, followed by zero or more header fields.
 
-```
+At a high level, it looks like this:
+
+```text
 A B C
 X: Y
-
 ```
 
-The first line of HTTP headers is called the "Header Start Line" and consist of three values, separated by spaces. The values A B and C consist of the following:
+The first line means different things depending on whether the message is a request or a response.
 
-For a request header:
+## Request start line
 
-+ A = Method - what type of request this is, e.g. `POST`
-+ B = Path - the part of the URI that comes after the host, e.g. `/index.html`
-+ C = Protocol - which version of HTTP is being requested, e.g. `HTTP/2.0`
+For an HTTP request:
 
-For a response header:
+- `A` is the request method, such as `GET` or `POST`
+- `B` is the request target, such as `/index.html` or `/api/user?id=5`
+- `C` is the protocol version, such as `HTTP/1.1`
 
-+ A = Protocol - which version of HTTP the response is being served in, e.g. `HTTP/2.0`
-+ B = Status code - a numeric code relating to the type of response, e.g. `404`
-+ C = Status message - a textual representation of the status code, e.g. `NOT FOUND`
+Example:
 
-After the first line comes an optional area called the "Header Fields" (historically referred to as the "Header Entity") which consists of any number of key-value-pairs.
+```text
+GET /articles?page=2 HTTP/1.1
+Host: example.com
+Accept: text/html
+```
 
-+ X = The key of the entity line, e.g. `Host`
-+ Y = The value of the entity line, e.g. `example.com`
+## Response start line
 
-Each entity line (Y) is a string and can represent multiple values separated by semicolons, e.g. `text/html, application/xhtml+xml, application/xml;q=0.9, */*;q=0.8`
+For an HTTP response:
 
-Please see the HTTP message specification for more information: https://tools.ietf.org/html/rfc7230#section-3
+- `A` is the protocol version, such as `HTTP/1.1`
+- `B` is the numeric status code, such as `200` or `404`
+- `C` is the reason phrase, such as `OK` or `Not Found`
+
+Example:
+
+```text
+HTTP/1.1 404 Not Found
+Content-Type: text/plain
+Content-Length: 9
+```
+
+## Header fields
+
+After the start line come the header fields.
+
+- `X` is the header name, such as `Content-Type`
+- `Y` is the header value, such as `application/json`
+
+Each header field is one name/value pair:
+
+```text
+Content-Type: application/json
+Cache-Control: no-store
+```
+
+Some header values themselves contain multiple parts. For example:
+
+```text
+Accept: text/html, application/xhtml+xml, application/xml;q=0.9, */*;q=0.8
+```
+
+That is still one header field. The commas are part of the value syntax.
+
+## A practical mapping to this library
+
+In `phpgt/http`:
+
+- the request start line becomes the request method, target URI, and protocol version on `Request`
+- the response start line becomes the status code and protocol version on `Response`
+- the header fields are stored in `Headers`, `RequestHeaders`, or `ResponseHeaders`
+
+The `GT\Http\Header\Parser` class can parse a raw response-style header block into:
+
+- protocol version
+- status code
+- header key/value pairs
+
+## One important exception: `Set-Cookie`
+
+Most repeated headers can be merged safely, but `Set-Cookie` should stay as separate lines.
+
+This library preserves that distinction, which is why cookie headers are treated slightly differently from normal comma-combinable headers.
+
+## Why this matters
+
+Understanding the shape of an HTTP message makes the rest of the library much easier to follow. Once you can recognise the start line, the header fields, and the body as separate concerns, the purpose of `Request`, `Response`, `Headers`, and `Stream` becomes much clearer.
+
+---
+
+To work with body data more comfortably, continue with [[FormData and URLSearchParams]].
